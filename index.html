@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff5f9e,#ffc371);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius:20px;
+  padding:25px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  color:#fff;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  animation:pop 1s ease;
+}
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+button{
+  background:#fff;
+  color:#ff4b8b;
+  border:none;
+  padding:12px 22px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.2);
+}
+.hidden{display:none;}
+.heart{
+  position:fixed;
+  color:red;
+  font-size:20px;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  from{bottom:-10%;opacity:1}
+  to{bottom:110%;opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="page1">
+  <h1>Hey Sheyeselu 💖</h1>
+  <p>Someone made this just for you 🥰</p>
+  <button onclick="nextPage(1)">Tap Here Jaan ❤️</button>
+</div>
+
+<div class="card hidden" id="page2">
+  <h1>You're Special ✨</h1>
+  <p>Scratch your heart & see magic 💕</p>
+  <button onclick="nextPage(2)">Scratch 💫</button>
+</div>
+
+<div class="card hidden" id="page3">
+  <h1>Wow 😍</h1>
+  <p>You are cute, lovable and my happiness 💝</p>
+  <button onclick="nextPage(3)">Next 🎁</button>
+</div>
+
+<div class="card hidden" id="page4">
+  <h1>🎂 Happy Birthday 🎂</h1>
+  <p>
+    Is duniya me tum se pyaara koi nahi 💞<br><br>
+    Ye chhoti si website sirf tumhare liye hai babu 💗<br><br>
+    Hamesha khush rehna, muskurati rehna 😘
+  </p>
+</div>
+
+<script>
+function nextPage(n){
+  document.getElementById("page"+n).classList.add("hidden");
+  document.getElementById("page"+(n+1)).classList.remove("hidden");
+}
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},400);
+</script>
+
+</body>
+</html>
